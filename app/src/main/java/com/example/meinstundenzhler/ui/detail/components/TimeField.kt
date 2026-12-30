@@ -4,14 +4,19 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.unit.dp
+import com.example.meinstundenzhler.R
 import java.time.LocalTime
 
 @Composable
@@ -40,15 +45,14 @@ fun TimeField(
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         visualTransformation = TimeVisualTransformation(), // stellt „HH:MM“ dar
         suffix = {
-            TextButton(
+            IconButton(
                 onClick = {
                     val now = LocalTime.now()
                     digits = "%02d%02d".format(now.hour, now.minute)
                     onValueChange(now.hour, now.minute)
                 },
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                 modifier = Modifier.padding(end = 4.dp)
-            ) { Text("Jetzt") }
+            ) { Icon(Icons.Default.History, contentDescription = stringResource(id = R.string.now)) }
         },
         modifier = modifier.fillMaxWidth()
     )

@@ -8,14 +8,15 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
+import com.example.meinstundenzhler.utils.getLocalizedMonths
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import com.example.meinstundenzhler.data.MonthlyList
 import com.example.meinstundenzhler.data.MonthlyListRepository
-import com.example.meinstundenzhler.utils.MONTHS
 
 @Composable
 fun StartScreen(
@@ -24,6 +25,7 @@ fun StartScreen(
     onSaved: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val months = getLocalizedMonths()
 
     // Defaults
     val now = LocalDate.now()
@@ -56,10 +58,10 @@ fun StartScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Liste erstellen") },
+                title = { Text(stringResource(R.string.start_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.start_back))
                     }
                 }
             )
@@ -85,16 +87,16 @@ fun StartScreen(
                         modifier = Modifier
                             .menuAnchor()
                             .fillMaxWidth(),
-                        value = MONTHS[monthIndex],
+                        value = months[monthIndex],
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("Monat der Liste") }
+                        label = { Text(stringResource(R.string.start_list_month)) }
                     )
                     ExposedDropdownMenu(
                         expanded = monthMenuOpen,
                         onDismissRequest = { monthMenuOpen = false }
                     ) {
-                        MONTHS.forEachIndexed { idx, name ->
+                        months.forEachIndexed { idx, name ->
                             DropdownMenuItem(
                                 text = { Text(name) },
                                 onClick = { monthIndex = idx; monthMenuOpen = false }
@@ -116,7 +118,7 @@ fun StartScreen(
                         value = year.toString(),
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("Jahr") }
+                        label = { Text(stringResource(R.string.start_year)) }
                     )
                     ExposedDropdownMenu(
                         expanded = yearMenuOpen,
@@ -136,12 +138,12 @@ fun StartScreen(
             OutlinedTextField(
                 value = wageText,
                 onValueChange = { wageText = it },
-                label = { Text("Stundenlohn") },
+                label = { Text(stringResource(R.string.start_hourly_wage)) },
                 prefix = { Text("€ ") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
                 supportingText = {
-                    if (wage == null && wageText.isNotBlank()) Text("Bitte Zahl eingeben (z. B. 14.50)")
+                    if (wage == null && wageText.isNotBlank()) Text(stringResource(R.string.start_enter_number))
                 },
                 isError = wage == null && wageText.isNotBlank(),
                 modifier = Modifier.fillMaxWidth()
@@ -151,13 +153,13 @@ fun StartScreen(
             OutlinedTextField(
                 value = monthlyIncomeText,
                 onValueChange = { monthlyIncomeText = it },
-                label = { Text("Monatlicher Verdienst (optional)") },
+                label = { Text(stringResource(R.string.start_monthly_income)) },
                 prefix = { Text("€ ") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
                 supportingText = {
                     if (monthlyIncomeText.isNotBlank() && income == null)
-                        Text("Bitte Zahl eingeben oder Feld leer lassen")
+                        Text(stringResource(R.string.start_enter_number_or_empty))
                 },
                 isError = monthlyIncomeText.isNotBlank() && income == null,
                 modifier = Modifier.fillMaxWidth()
@@ -167,11 +169,11 @@ fun StartScreen(
             OutlinedTextField(
                 value = carryText,
                 onValueChange = { carryText = it },
-                label = { Text("Übertrag Vormonat (±)") },
+                label = { Text(stringResource(R.string.start_previous_month_carry)) },
                 prefix = { Text("€ ") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
-                supportingText = { Text("Leer = 0,00 €") },
+                supportingText = { Text(stringResource(R.string.start_empty_is_zero)) },
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -197,7 +199,7 @@ fun StartScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)
-            ) { Text("Liste erstellen") }
+            ) { Text(stringResource(R.string.start_create_list)) }
         }
     }
 }

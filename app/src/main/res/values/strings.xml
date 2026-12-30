@@ -1,3 +1,213 @@
 <resources>
-    <string name="app_name">Mein Stundenzähler</string>
+    <string name="app_name">Shift Tracker</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_description">System / Light / Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_description">Change app language</string>
+    <string name="settings_section_backup">Backup</string>
+    <string name="settings_backup_create">Create Backup</string>
+    <string name="settings_backup_create_description">Saves the current data to a file</string>
+    <string name="settings_backup_restore">Restore Backup</string>
+    <string name="settings_backup_restore_description">Loads data from a backup file</string>
+    <string name="settings_backup_restore_success">Backup restored</string>
+    <string name="settings_backup_restore_error">Error: %1$s</string>
+
+    <!-- Theme Picker -->
+    <string name="theme_picker_title">Choose Theme</string>
+    <string name="theme_option_system">System</string>
+    <string name="theme_option_system_description">Follows the device mode</string>
+    <string name="theme_option_light">Light</string>
+    <string name="theme_option_light_description">Light colors</string>
+    <string name="theme_option_dark">Dark</string>
+    <string name="theme_option_dark_description">Dark colors</string>
+
+    <!-- Language Picker -->
+    <string name="language_picker_title">Choose language</string>
+    <string name="language_option_system">System</string>
+    <string name="language_option_system_description">Follows the device setting</string>
+    <string name="language_option_en">English</string>
+    <string name="language_option_en_description">English language</string>
+    <string name="language_option_de">German</string>
+    <string name="language_option_de_description">German language</string>
+
+    <!-- Restore Confirmation Dialog -->
+    <string name="restore_dialog_title">Restore Backup?</string>
+    <string name="restore_dialog_text">All current data will be deleted. This action cannot be undone.</string>
+    <string name="restore_dialog_confirm">Restore</string>
+    <string name="restore_dialog_cancel">Cancel</string>
+
+    <!-- Display Values -->
+    <string name="display_theme_light">Light</string>
+    <string name="display_theme_dark">Dark</string>
+    <string name="display_theme_system">System</string>
+    <string name="display_language_en">English</string>
+    <string name="display_language_de">German</string>
+    <string name="display_language_system">System</string>
+
+    <!-- Icon Content Descriptions -->
+    <string name="icon_smartphone_description">Smartphone icon</string>
+    <string name="icon_light_mode_description">Light mode icon</string>
+    <string name="icon_dark_mode_description">Dark mode icon</string>
+    <string name="icon_language_description">Language icon</string>
+
+    <!-- MainActivity -->
+    <string name="theme_pref_system">system</string>
+    <string name="theme_pref_dark">dark</string>
+    <string name="theme_pref_light">light</string>
+    <string name="nav_route_home">home</string>
+    <string name="nav_route_start">start</string>
+    <string name="nav_route_lists">lists</string>
+    <string name="nav_route_add_note">add_note</string>
+    <string name="nav_route_notes">notes</string>
+    <string name="nav_route_settings">settings</string>
+    <string name="nav_route_tips">tips</string>
+    <string name="nav_route_note_detail">note_detail/{id}</string>
+    <string name="nav_route_detail">detail/{id}</string>
+    <string name="nav_arg_id">id</string>
+
+    <!-- ListsScreen -->
+    <string name="lists_title">My Lists</string>
+    <string name="lists_back">Back</string>
+    <string name="lists_delete">Delete</string>
+    <string name="lists_delete_dialog_title">Delete Entry?</string>
+    <string name="lists_delete_dialog_text">Do you really want to delete \"%1$s\"?</string>
+    <string name="lists_delete_dialog_confirm">Delete</string>
+    <string name="lists_delete_dialog_cancel">Cancel</string>
+    <string name="lists_this_month">this month</string>
+    <string name="lists_work_time">Work Time</string>
+    <string name="lists_earned_without_carry">Earned (without carry-over)</string>
+    <string name="lists_monthly_income">Monthly Income</string>
+    <string name="lists_carry_this_month">Carry-over (this month)</string>
+    <string name="lists_carry_previous_month">Carry-over from previous month</string>
+
+    <!-- StartScreen -->
+    <string name="start_title">Create List</string>
+    <string name="start_back">Back</string>
+    <string name="start_list_month">List Month</string>
+    <string name="start_year">Year</string>
+    <string name="start_hourly_wage">Hourly Wage</string>
+    <string name="start_monthly_income">Monthly Income (optional)</string>
+    <string name="start_previous_month_carry">Carry-over from previous month (±)</string>
+    <string name="start_create_list">Create List</string>
+    <string name="start_enter_number">Please enter a number (e.g., 14.50)</string>
+    <string name="start_enter_number_or_empty">Please enter a number or leave the field empty</string>
+    <string name="start_empty_is_zero">Empty = €0.00</string>
+
+    <!-- HomeScreen -->
+    <string name="home_title">Time Tracker</string>
+    <string name="home_description">Quickly record shifts and create statements as PDF.</string>
+    <string name="home_create_list">Create List</string>
+    <string name="home_my_lists">My Lists</string>
+    <string name="home_create_notes">Create Notes</string>
+    <string name="home_create_notes_description">Quickly record notes and save them as PDF.</string>
+    <string name="home_my_notes">My Notes</string>
+
+    <!-- NotesScreen -->
+    <string name="notes_title">My Notes</string>
+    <string name="notes_back">Back</string>
+    <string name="notes_delete_dialog_title">Delete Note</string>
+    <string name="notes_delete_dialog_text">Do you really want to delete this note?</string>
+    <string name="notes_delete_dialog_confirm">Delete</string>
+    <string name="notes_delete_dialog_cancel">Cancel</string>
+    <string name="notes_delete">Delete</string>
+
+    <!-- AddNoteScreen -->
+    <string name="add_note_title">Create Note</string>
+    <string name="add_note_back">Back</string>
+    <string name="add_note_ok">OK</string>
+    <string name="add_note_cancel">Cancel</string>
+    <string name="add_note_title_label">Title</string>
+    <string name="add_note_date_label">Date</string>
+    <string name="add_note_create_note">Create Note</string>
+
+    <!-- NoteDetailScreen -->
+    <string name="note_detail_back">Back</string>
+    <string name="note_detail_save">Save</string>
+    <string name="note_detail_title_label">Title</string>
+    <string name="note_detail_note_label">Note</string>
+
+    <!-- TipsScreen -->
+    <string name="tips_title">Tips &amp; Tricks</string>
+    <string name="tips_back">Back</string>
+    <string name="tips_welcome">Welcome to the tips! Here are some hints to get the most out of the app:</string>
+    <string name="tip1">Break times are automatically taken into account when calculating your working hours.</string>
+    <string name="tip2">Your monthly summaries are automatically totaled to give you a clear overview.</string>
+    <string name="tip3">Exported PDF documents can be opened directly with a compatible app.</string>
+    <string name="tip4">Keep your entries up to date to ensure accurate billing.</string>
+    <string name="tip5">Use the note function to record important details about your shifts.</string>
+
+    <!-- Months -->
+    <string-array name="months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+
+    <!-- ShiftEditorDialog -->
+    <string name="date_format" translatable="false">dd.MM.yyyy</string>
+    <string name="shift_editor_date">Date: %s</string>
+    <string name="shift_editor_minus_day">- Day</string>
+    <string name="shift_editor_plus_day">+ Day</string>
+    <string name="shift_editor_start_time">Start time (HH:MM)</string>
+    <string name="shift_editor_end_time">End time (HH:MM)</string>
+    <string name="shift_editor_break_minutes">Break (minutes)</string>
+    <string name="shift_editor_minus_5">-5</string>
+    <string name="shift_editor_plus_5">+5</string>
+    <string name="shift_editor_note_optional">Note (optional)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- MonthlySummaryCard -->
+    <string name="wage_per_hour">Wage: %.2f €/h</string>
+    <string name="carry_over">Carry-over: %+.2f €</string>
+    <string name="edit">Edit</string>
+    <string name="pdf">PDF</string>
+    <string name="total">Total</string>
+    <string name="monthly_summary_monthly_earnings">Monthly Earnings</string>
+    <string name="monthly_summary_carry_over_this_month">Carry-over (this month)</string>
+    <string name="hours_format">%d:%02d h</string>
+
+    <!-- Language Restart Dialog -->
+    <string name="language_restart_title">Restart required</string>
+    <string name="language_restart_text">The app needs to restart to apply the new language.</string>
+
+    <!-- TimeField -->
+    <string name="now">Now</string>
+
+    <!-- ListDetailScreen -->
+    <string name="month">Month</string>
+    <string name="back">Back</string>
+    <string name="add_shift">Add Shift</string>
+    <string name="could_not_open_pdf">Could not open PDF: %s</string>
+    <string name="duration_is_0_or_negative">Duration is 0 or negative.</string>
+    <string name="edit_shift">Edit Shift</string>
+    <string name="delete_shift_q">Delete Shift?</string>
+    <string name="delete_this_entry_q">Do you really want to delete this entry?</string>
+    <string name="delete">Delete</string>
+
+    <!-- ShiftItemCard -->
+    <string name="time_range_with_break">(Break %d min)</string>
+    <string name="note_prefix">Note:</string>
+    <string name="duration">Duration</string>
+
+    <!-- EditMonthlyDialog -->
+    <string name="edit_monthly_data_title">Edit Monthly Data</string>
+    <string name="edit_monthly_data_hourly_wage">Hourly Wage (€)</string>
+    <string name="edit_monthly_data_carry_over">Carry-over from previous month (€)</string>
+    <string name="edit_monthly_data_monthly_earnings">Monthly Earnings (€) – optional</string>
+
 </resources>

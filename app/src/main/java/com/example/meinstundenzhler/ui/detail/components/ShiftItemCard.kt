@@ -7,8 +7,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.meinstundenzhler.R
 import com.example.meinstundenzhler.data.Shift
 import com.example.meinstundenzhler.utils.computeDurationMinutes
 import com.example.meinstundenzhler.utils.formatHours
@@ -49,15 +51,15 @@ fun ShiftItemCard(
                     val baseRange = "%02d:%02d – %02d:%02d"
                         .format(start.hour, start.minute, end.hour, end.minute)
                     val range = if (shift.breakMinutes > 0)
-                        "$baseRange (Pause ${shift.breakMinutes} min)"
+                        "$baseRange ${stringResource(id = R.string.time_range_with_break, shift.breakMinutes)}"
                     else baseRange
                     Text(range, style = MaterialTheme.typography.bodyMedium)
                     if (!shift.note.isNullOrBlank()) {
-                        Text("Notiz: ${shift.note}", style = MaterialTheme.typography.bodySmall)
+                        Text("${stringResource(id = R.string.note_prefix)} ${shift.note}", style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 FilledTonalIconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.Filled.Delete, contentDescription = "Löschen")
+                    Icon(Icons.Filled.Delete, contentDescription = stringResource(id = R.string.delete))
                 }
             }
 
@@ -69,7 +71,7 @@ fun ShiftItemCard(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Dauer", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Text(stringResource(id = R.string.duration), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 Column(horizontalAlignment = Alignment.End) {
                     Text(formatHours(dMin), style = numB, textAlign = TextAlign.End)
                     Text(money, style = num, textAlign = TextAlign.End)

@@ -12,8 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.meinstundenzhler.R
 import java.text.NumberFormat
 import java.util.*
 
@@ -58,13 +60,13 @@ fun MonthlySummaryCard(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         InfoPill(
-                            text = "Lohn: %.2f €/h".format(hourlyWage),
+                            text = stringResource(R.string.wage_per_hour, hourlyWage),
                             container = MaterialTheme.colorScheme.secondaryContainer,
                             content   = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                         val negCarry = carryOver < 0
                         InfoPill(
-                            text = "Übertrag: %+.2f €".format(carryOver),
+                            text = stringResource(R.string.carry_over, carryOver),
                             container = if (negCarry) MaterialTheme.colorScheme.errorContainer
                             else MaterialTheme.colorScheme.tertiaryContainer,
                             content   = if (negCarry) MaterialTheme.colorScheme.onErrorContainer
@@ -77,12 +79,12 @@ fun MonthlySummaryCard(
                     FilledTonalIconButton(
                         onClick = onEditClick,
                         modifier = Modifier.size(if (compact) 36.dp else 40.dp)
-                    ) { Icon(Icons.Filled.Edit, contentDescription = "Bearbeiten") }
+                    ) { Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.edit)) }
 
                     FilledTonalIconButton(
                         onClick = onPdfClick,
                         modifier = Modifier.size(if (compact) 36.dp else 40.dp)
-                    ) { Icon(Icons.Filled.PictureAsPdf, contentDescription = "PDF") }
+                    ) { Icon(Icons.Filled.PictureAsPdf, contentDescription = stringResource(R.string.pdf)) }
                 }
             }
 
@@ -91,13 +93,13 @@ fun MonthlySummaryCard(
                 Spacer(Modifier.height(if (compact) 6.dp else 10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     InfoPill(
-                        text = "Lohn: %.2f €/h".format(hourlyWage),
+                        text = stringResource(R.string.wage_per_hour, hourlyWage),
                         container = MaterialTheme.colorScheme.secondaryContainer,
                         content   = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                     val negCarry = carryOver < 0
                     InfoPill(
-                        text = "Übertrag: %+.2f €".format(carryOver),
+                        text = stringResource(R.string.carry_over, carryOver),
                         container = if (negCarry) MaterialTheme.colorScheme.errorContainer
                         else MaterialTheme.colorScheme.tertiaryContainer,
                         content   = if (negCarry) MaterialTheme.colorScheme.onErrorContainer
@@ -111,9 +113,12 @@ fun MonthlySummaryCard(
             Spacer(Modifier.height(if (compact) 8.dp else 12.dp))
 
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Summe", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.total), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(formatHours(totalMinutes.toInt()), style = numB, textAlign = TextAlign.End)
+                    val min = totalMinutes.toInt()
+                    val h = min / 60
+                    val m = min % 60
+                    Text(stringResource(id = R.string.hours_format, h, m), style = numB, textAlign = TextAlign.End)
                     Text(currency.format(totalEarnings), style = num, textAlign = TextAlign.End)
                 }
             }
@@ -123,13 +128,13 @@ fun MonthlySummaryCard(
                 Divider()
                 Spacer(Modifier.height(if (compact) 6.dp else 10.dp))
 
-                KV("Monatlicher Verdienst", currency.format(it), num)
+                KV(stringResource(R.string.monthly_summary_monthly_earnings), currency.format(it), num)
 
                 val carry = monthCarryOver ?: 0.0
                 val color = if (carry < 0) MaterialTheme.colorScheme.error
                 else MaterialTheme.colorScheme.primary
                 KV(
-                    "Übertrag (dieser Monat)",
+                    stringResource(R.string.monthly_summary_carry_over_this_month),
                     (if (carry >= 0) "+" else "−") + currency.format(kotlin.math.abs(carry)),
                     num,
                     valueColor = color
@@ -175,10 +180,4 @@ private fun KV(
         Text(label, style = style, modifier = Modifier.weight(1f))
         Text(value, style = style, color = valueColor ?: LocalContentColor.current, textAlign = TextAlign.End)
     }
-}
-
-private fun formatHours(min: Int): String {
-    val h = min / 60
-    val m = min % 60
-    return "%d:%02d h".format(h, m)
 }

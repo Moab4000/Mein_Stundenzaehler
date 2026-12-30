@@ -3,10 +3,8 @@ package com.example.meinstundenzhler.ui.tips
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,26 +28,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-
-private val tips = listOf(
-    "Pausenzeiten werden bei der Berechnung deiner Arbeitsstunden automatisch berücksichtigt." to Icons.Filled.Timer,
-    "Deine monatlichen Übersichten werden automatisch summiert, um dir einen klaren Überblick zu geben." to Icons.Filled.Calculate,
-    "Exportierte PDF-Dokumente können direkt mit einer kompatiblen App geöffnet werden." to Icons.Filled.PictureAsPdf,
-    "Halte deine Einträge aktuell, um eine genaue Abrechnung zu gewährleisten." to Icons.Filled.Sync,
-    "Nutze die Notizfunktion, um wichtige Details zu deinen Schichten festzuhalten." to Icons.Filled.EditNote
-)
+import com.example.meinstundenzhler.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TipsScreen(onBack: () -> Unit) {
+    val tips = listOf(
+        stringResource(R.string.tip1) to Icons.Filled.Timer,
+        stringResource(R.string.tip2) to Icons.Filled.Calculate,
+        stringResource(R.string.tip3) to Icons.Filled.PictureAsPdf,
+        stringResource(R.string.tip4) to Icons.Filled.Sync,
+        stringResource(R.string.tip5) to Icons.Filled.EditNote
+    )
+
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Tipps & Tricks") },
+                title = { Text(stringResource(R.string.tips_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.tips_back))
                     }
                 }
             )
@@ -64,7 +64,7 @@ fun TipsScreen(onBack: () -> Unit) {
         ) {
             item {
                 Text(
-                    text = "Willkommen bei den Tipps! Hier sind einige Hinweise, um die App optimal zu nutzen:",
+                    text = stringResource(R.string.tips_welcome),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )

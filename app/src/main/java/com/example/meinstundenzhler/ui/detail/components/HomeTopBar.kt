@@ -11,6 +11,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.meinstundenzhler.R
 
 @Composable
 fun HomeTopBar(
@@ -18,7 +20,7 @@ fun HomeTopBar(
     onSettingsClick: () -> Unit
 ) {
     CenterAlignedTopAppBar(
-        title = { Text("Mein Stundenzähler") },
+        title = { Text(stringResource(R.string.app_name)) },
         navigationIcon = {
             IconButton(onClick = onTipsClick) {
                 Icon(Icons.Outlined.Lightbulb, contentDescription = "Tipps")

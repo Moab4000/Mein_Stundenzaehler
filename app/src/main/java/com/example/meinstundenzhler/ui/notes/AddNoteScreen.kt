@@ -33,7 +33,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.meinstundenzhler.R
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -55,12 +57,12 @@ fun AddNoteScreen(onBack: () -> Unit, onSave: (title: String, dateMillis: Long) 
                     dateState.selectedDateMillis?.let { dateMillis = it }
                     showDatePicker = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(R.string.add_note_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Abbrechen")
+                    Text(stringResource(R.string.add_note_cancel))
                 }
             }
         ) {
@@ -71,10 +73,10 @@ fun AddNoteScreen(onBack: () -> Unit, onSave: (title: String, dateMillis: Long) 
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Notiz erstellen") },
+                title = { Text(stringResource(R.string.add_note_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.add_note_back))
                     }
                 }
             )
@@ -89,7 +91,7 @@ fun AddNoteScreen(onBack: () -> Unit, onSave: (title: String, dateMillis: Long) 
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it },
-                label = { Text("Titel") },
+                label = { Text(stringResource(R.string.add_note_title_label)) },
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -100,7 +102,7 @@ fun AddNoteScreen(onBack: () -> Unit, onSave: (title: String, dateMillis: Long) 
                     value = DATE_FORMATTER.format(Instant.ofEpochMilli(dateMillis)),
                     onValueChange = {},
                     enabled = false, // Deaktiviert, um Fokus & Tastatur zu verhindern
-                    label = { Text("Datum") },
+                    label = { Text(stringResource(R.string.add_note_date_label)) },
                     modifier = Modifier.fillMaxWidth(),
                     trailingIcon = { Icon(Icons.Default.DateRange, contentDescription = null) },
                     colors = OutlinedTextFieldDefaults.colors(
@@ -128,7 +130,7 @@ fun AddNoteScreen(onBack: () -> Unit, onSave: (title: String, dateMillis: Long) 
                     .fillMaxWidth()
                     .height(52.dp)
             ) {
-                Text("Notiz erstellen")
+                Text(stringResource(R.string.add_note_create_note))
             }
         }
     }

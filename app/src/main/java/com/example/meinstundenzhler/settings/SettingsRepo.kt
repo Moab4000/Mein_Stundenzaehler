@@ -14,6 +14,7 @@ val Context.dataStore by preferencesDataStore("settings")
 
 object Keys {
     val THEME = stringPreferencesKey("theme") // system | light | dark
+    val LANGUAGE = stringPreferencesKey("language") // system | en | de
     val DEFAULT_WAGE = doublePreferencesKey("default_wage")
     val DEFAULT_BREAK = intPreferencesKey("default_break")
     val ROUNDING = intPreferencesKey("rounding_minutes")
@@ -23,6 +24,7 @@ object Keys {
 
 data class SettingsState(
     val theme: String,
+    val language: String,
     val defaultWage: Double,
     val defaultBreak: Int,
     val rounding: Int,
@@ -32,7 +34,6 @@ data class SettingsState(
 
 class SettingsRepo(private val ctx: Context) {
 
-    // Mappe alte Werte ("Hell"/"Dunkel") auf die neuen Keys
     val flow = ctx.dataStore.data.map { p ->
         val raw = (p[Keys.THEME] ?: "system").lowercase(Locale.ROOT)
         val themeKey = when (raw) {
@@ -44,6 +45,7 @@ class SettingsRepo(private val ctx: Context) {
 
         SettingsState(
             theme = themeKey,
+            language = p[Keys.LANGUAGE] ?: "system",
             defaultWage   = p[Keys.DEFAULT_WAGE] ?: 14.0,
             defaultBreak  = p[Keys.DEFAULT_BREAK] ?: 0,
             rounding      = p[Keys.ROUNDING] ?: 0,
@@ -52,6 +54,8 @@ class SettingsRepo(private val ctx: Context) {
         )
     }
 
+    val themeFlow = flow.map { it.theme }
+
     suspend fun setTheme(v: String) = ctx.dataStore.edit { it[Keys.THEME] = v }
-    // weitere Setter kannst du bei Bedarf ergänzen
+    suspend fun setLanguage(v: String) = ctx.dataStore.edit { it[Keys.LANGUAGE] = v }
 }

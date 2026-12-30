@@ -14,15 +14,17 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.meinstundenzhler.data.MonthlyListRepository
 import com.example.meinstundenzhler.data.Shift
 import com.example.meinstundenzhler.data.ShiftRepository
 import com.example.meinstundenzhler.ui.detail.components.MonthlySummaryCard
 import com.example.meinstundenzhler.ui.detail.components.ShiftItemCard
-import com.example.meinstundenzhler.ui.dialogs.EditMonthlyDialog      // <- KORREKTE IMPORTS
-import com.example.meinstundenzhler.ui.detail.dialogs.ShiftEditorDialog
+import com.example.meinstundenzhler.ui.dialogs.EditMonthlyDialog
+import com.example.meinstundenzhler.ui.dialogs.ShiftEditorDialog
 import com.example.meinstundenzhler.utils.*
+import com.example.meinstundenzhler.utils.monthName
 import kotlinx.coroutines.launch
 import java.time.ZoneId
 
@@ -44,11 +46,11 @@ fun ListDetailScreen(
     val monthly by monthlyRepo.getById(listId).collectAsState(initial = null)
     val shifts: List<Shift> by shiftRepo.getByMonthlyList(listId).collectAsState(initial = emptyList())
 
-    // Summen (ohne Übertrag)
+    // Sums (without carry-over)
     val (totalMinutes, totalEurNoCarry) = remember(monthly, shifts) {
-        if (monthly == null) 0 to 0.0 else {
+        if (monthly == null) 0L to 0.0 else {
             val wage = monthly!!.hourlyWage
-            var minutes = 0
+            var minutes = 0L
             var sum = 0.0
             shifts.forEach { s ->
                 val d = computeDurationMinutes(s.startEpochMillis, s.endEpochMillis, s.breakMinutes)
@@ -67,17 +69,17 @@ fun ListDetailScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(monthly?.let { "${monthName(it.monthIndex)} ${it.year}" } ?: "Monat") },
+                title = { Text(monthly?.let { "${monthName(it.monthIndex)} ${it.year}" } ?: stringResource(id = R.string.month)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.back))
                     }
                 }
             )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { showAdd = true }) {
-                Icon(Icons.Filled.Add, contentDescription = "Schicht hinzufügen")
+                Icon(Icons.Filled.Add, contentDescription = stringResource(id = R.string.add_shift))
             }
         }
     ) { inner ->
@@ -95,7 +97,7 @@ fun ListDetailScreen(
                     monthTitle = "${monthName(m.monthIndex)} ${m.year}",
                     hourlyWage = m.hourlyWage,
                     carryOver = m.previousDebt,
-                    totalMinutes = totalMinutes.toLong(),
+                    totalMinutes = totalMinutes,
                     totalEarnings = totalEurNoCarry,
                     monthlyEarnings = income,
                     monthCarryOver = currentCarry,
@@ -110,12 +112,12 @@ fun ListDetailScreen(
                                 }
                                 ctx.startActivity(intent)
                             } catch (e: Exception) {
-                                Toast.makeText(ctx, "PDF konnte nicht geöffnet werden: ${e.message}", Toast.LENGTH_LONG).show()
+                                Toast.makeText(ctx, ctx.getString(R.string.could_not_open_pdf, e.message), Toast.LENGTH_LONG).show()
                             }
                         }
                     },
                     compact = true,
-                    showTitle = false,              // << Titel in der Karte ausblenden
+                    showTitle = false, // Hide title in card
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -143,7 +145,7 @@ fun ListDetailScreen(
         }
     }
 
-    // Dialoge
+    // Dialogs
     if (showEditList && monthly != null) {
         EditMonthlyDialog(
             initial = monthly!!,
@@ -154,7 +156,7 @@ fun ListDetailScreen(
 
     if (showAdd && monthly != null) {
         ShiftEditorDialog(
-            title = "Schicht hinzufügen",
+            title = stringResource(id = R.string.add_shift),
             initial = null,
             onDismiss = { showAdd = false },
             onSave = { date, startHm, endHm, breakMin, note ->
@@ -166,7 +168,7 @@ fun ListDetailScreen(
                 val endMs = end.atZone(zone).toInstant().toEpochMilli()
                 val dur = computeDurationMinutes(startMs, endMs, breakMin)
                 if (dur <= 0) {
-                    Toast.makeText(ctx, "Dauer ist 0 oder negativ.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, R.string.duration_is_0_or_negative, Toast.LENGTH_SHORT).show()
                     return@ShiftEditorDialog
                 }
                 val shift = Shift(
@@ -183,7 +185,7 @@ fun ListDetailScreen(
 
     editing?.let { s ->
         ShiftEditorDialog(
-            title = "Schicht bearbeiten",
+            title = stringResource(id = R.string.edit_shift),
             initial = s,
             onDismiss = { editing = null },
             onSave = { date, startHm, endHm, breakMin, note ->
@@ -195,7 +197,7 @@ fun ListDetailScreen(
                 val endMs = end.atZone(zone).toInstant().toEpochMilli()
                 val dur = computeDurationMinutes(startMs, endMs, breakMin)
                 if (dur <= 0) {
-                    Toast.makeText(ctx, "Dauer ist 0 oder negativ.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, R.string.duration_is_0_or_negative, Toast.LENGTH_SHORT).show()
                     return@ShiftEditorDialog
                 }
                 val updated = s.copy(
@@ -212,15 +214,15 @@ fun ListDetailScreen(
     toDelete?.let { s ->
         AlertDialog(
             onDismissRequest = { toDelete = null },
-            title = { Text("Schicht löschen?") },
-            text = { Text("Eintrag wirklich löschen?") },
+            title = { Text(stringResource(id = R.string.delete_shift_q)) },
+            text = { Text(stringResource(id = R.string.delete_this_entry_q)) },
             confirmButton = {
                 TextButton(onClick = {
                     scope.launch { shiftRepo.deleteById(s.id) }
                     toDelete = null
-                }) { Text("Löschen") }
+                }) { Text(stringResource(id = R.string.delete)) }
             },
-            dismissButton = { TextButton(onClick = { toDelete = null }) { Text("Abbrechen") } }
+            dismissButton = { TextButton(onClick = { toDelete = null }) { Text(stringResource(id = R.string.cancel)) } }
         )
     }
 }

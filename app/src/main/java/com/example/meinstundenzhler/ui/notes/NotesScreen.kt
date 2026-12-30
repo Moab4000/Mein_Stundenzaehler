@@ -1,8 +1,9 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@file:OptIn(ExperimentalMaterial3Api::class)
 
 package com.example.meinstundenzhler.ui.notes
 
-import androidx.compose.foundation.clickable
+import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ElevatedCard
@@ -34,9 +36,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.meinstundenzhler.R
 import com.example.meinstundenzhler.data.Note
 import com.example.meinstundenzhler.data.NoteRepository
+import com.example.meinstundenzhler.utils.cacheNotesPdf
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
@@ -51,27 +57,30 @@ fun NotesScreen(
     val notes by noteRepository.getAllNotes().collectAsState(initial = emptyList())
     var noteToDelete by remember { mutableStateOf<Note?>(null) }
     val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current
+
+    val onDismissDialog = { noteToDelete = null }
 
     if (noteToDelete != null) {
         AlertDialog(
-            onDismissRequest = { noteToDelete = null },
-            title = { Text("Notiz löschen") },
-            text = { Text("Möchten Sie diese Notiz wirklich löschen?") },
+            onDismissRequest = onDismissDialog,
+            title = { Text(stringResource(R.string.notes_delete_dialog_title)) },
+            text = { Text(stringResource(R.string.notes_delete_dialog_text)) },
             confirmButton = {
                 TextButton(
                     onClick = {
                         scope.launch {
                             noteToDelete?.let { noteRepository.deleteNote(it) }
-                            noteToDelete = null
+                            onDismissDialog()
                         }
                     }
                 ) {
-                    Text("Löschen")
+                    Text(stringResource(R.string.notes_delete_dialog_confirm))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { noteToDelete = null }) {
-                    Text("Abbrechen")
+                TextButton(onClick = onDismissDialog) {
+                    Text(stringResource(R.string.notes_delete_dialog_cancel))
                 }
             }
         )
@@ -80,10 +89,28 @@ fun NotesScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Meine Notizen") },
+                title = { Text(stringResource(R.string.notes_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.notes_back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = {
+                        scope.launch {
+                            try {
+                                val uri = cacheNotesPdf(ctx, notes)
+                                val intent = Intent(Intent.ACTION_VIEW).apply {
+                                    setDataAndType(uri, "application/pdf")
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                                ctx.startActivity(intent)
+                            } catch (e: Exception) {
+                                Toast.makeText(ctx, ctx.getString(R.string.could_not_open_pdf, e.message), Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    }) {
+                        Icon(Icons.Filled.PictureAsPdf, contentDescription = stringResource(id = R.string.pdf))
                     }
                 }
             )
@@ -129,7 +156,7 @@ private fun NoteItem(note: Note, onDeleteClick: () -> Unit, onNoteClick: () -> U
                 onClick = onDeleteClick,
                 modifier = Modifier.size(36.dp)
             ) {
-                Icon(Icons.Filled.Delete, contentDescription = "Löschen")
+                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.notes_delete))
             }
         }
     }

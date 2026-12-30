@@ -19,7 +19,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/* ---------- Öffnen (Cache) ---------- */
+/* ---------- Open (Cache) ---------- */
 
 suspend fun cacheMonthPdf(
     context: Context,
@@ -27,13 +27,13 @@ suspend fun cacheMonthPdf(
     monthlyRepo: MonthlyListRepository,
     shiftRepo: ShiftRepository
 ): Uri {
-    val monthly = monthlyRepo.getById(listId).first() ?: error("Liste nicht gefunden")
+    val monthly = monthlyRepo.getById(listId).first() ?: error("List not found")
     val shifts = shiftRepo.getByMonthlyList(listId).first().sortedBy { it.startEpochMillis }
 
     val pdf = PdfDocument()
-    drawMonthReport(pdf, monthly, shifts)
+    drawMonthReport(pdf, monthly, shifts, context)
 
-    val fileName = "Abrechnung_${monthName(monthly.monthIndex)}_${monthly.year}.pdf"
+    val fileName = "Statement_${monthNameFromContext(context, monthly.monthIndex)}_${monthly.year}.pdf"
     val outFile = File(context.cacheDir, fileName)
     outFile.outputStream().use { pdf.writeTo(it) }
     pdf.close()
@@ -45,12 +45,13 @@ suspend fun cacheMonthPdf(
     )
 }
 
-/* -------------------- Zeichnen -------------------- */
+/* -------------------- Drawing -------------------- */
 
 private fun drawMonthReport(
     pdf: PdfDocument,
     monthly: MonthlyList,
-    shifts: List<Shift>
+    shifts: List<Shift>,
+    context: Context
 ) {
     // A4 @ 72dpi
     val pageW = 595
@@ -59,41 +60,41 @@ private fun drawMonthReport(
     val line = 16f
     val bottom = pageH - margin
 
-    // Gibt es irgendwo Pausen?
+    // Are there any breaks?
     val totalBreakMin = shifts.sumOf { it.breakMinutes.toLong() }
     val hasBreaks = totalBreakMin > 0
 
-    // Spaltenpositionen
+    // Column positions
     val colDate = margin
     val colFrom = margin + 110
     val colTo   = colFrom + 60
     val colDur  = colTo + 60
     val colBreak = if (hasBreaks) colDur + 60 else null
-    val colAmtRight = pageW - margin   // rechtsbündig
+    val colAmtRight = pageW - margin   // right-aligned
 
-    // Pinsel
+    // Paints
     val text = Paint().apply { isAntiAlias = true; textSize = 12f }
     val bold = Paint(text).apply { typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD) }
 
-    // Tabellarische Ziffern
+    // Tabular figures
     val num = Paint(text).apply { fontFeatureSettings = "tnum" }
     val numBold = Paint(bold).apply { fontFeatureSettings = "tnum" }
 
     val section = Paint(bold).apply { textSize = 14f }
     val divider = Paint(text).apply { color = Color.LTGRAY; strokeWidth = 0.7f }
 
-    // Formatter
+    // Formatters
     val fmtCurr = NumberFormat.getCurrencyInstance(Locale.GERMANY)
     val zone = ZoneId.systemDefault()
     val dfDate = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
-    // Summen (Pause wird berücksichtigt, aber NICHT separat in der Dauer gedruckt)
+    // Sums (break is taken into account, but NOT printed separately in the duration)
     val minutes = shifts.sumOf { s -> computeDurationMinutes(s.startEpochMillis, s.endEpochMillis, s.breakMinutes) }
     val earned = minutes / 60.0 * monthly.hourlyWage
     val totalWithCarry = earned + monthly.previousDebt
     val carryThisMonth = monthly.monthlyIncome?.let { totalWithCarry - it }
 
-    // Lokaler Seitenzähler
+    // Local page counter
     var pageIndex = 0
     fun newPage(): PdfDocument.Page {
         pageIndex += 1
@@ -111,27 +112,27 @@ private fun drawMonthReport(
     // --- Header ---
     fun drawHeader() {
         c.drawText(
-            "Abrechnung – ${monthName(monthly.monthIndex)} ${monthly.year}",
+            "Statement – ${monthNameFromContext(context, monthly.monthIndex)} ${monthly.year}",
             margin, y, bold.apply { textSize = 18f }
         )
         bold.textSize = 12f
         y += line * 1.2f
     }
 
-    // --- Tabellenkopf ---
+    // --- Table header ---
     fun drawTableHeader() {
-        c.drawText("Datum", colDate, y, bold)
-        c.drawText("Von",   colFrom, y, bold)
-        c.drawText("Bis",   colTo,   y, bold)
-        c.drawText("Dauer", colDur,  y, bold)
-        colBreak?.let { c.drawText("Pause", it, y, bold) }
-        bold.drawRight("Betrag", colAmtRight, y, c)
+        c.drawText("Date", colDate, y, bold)
+        c.drawText("From",   colFrom, y, bold)
+        c.drawText("To",   colTo,   y, bold)
+        c.drawText("Duration", colDur,  y, bold)
+        colBreak?.let { c.drawText("Break", it, y, bold) }
+        bold.drawRight("Amount", colAmtRight, y, c)
         y += line * 0.8f
         c.drawLine(margin, y, pageW - margin, y, text)
         y += line
     }
 
-    // — Helfer für Tabellenumbruch
+    // — Helper for table wrapping
     fun checkPageForTable(lines: Float = 1f) {
         if (y > bottom - line * lines) {
             pdf.finishPage(page)
@@ -143,7 +144,7 @@ private fun drawMonthReport(
         }
     }
 
-    // — Helfer: K/V-Zeile in der Zusammenfassung
+    // — Helper for summary lines
     fun drawKV(
         label: String,
         value: String,
@@ -165,11 +166,11 @@ private fun drawMonthReport(
         y += line
     }
 
-    // Seite beginnen
+    // Start page
     drawHeader()
     drawTableHeader()
 
-    // --- Tabellenzeilen ---
+    // --- Table rows ---
     shifts.forEach { s ->
         val start = Instant.ofEpochMilli(s.startEpochMillis).atZone(zone)
         val end   = Instant.ofEpochMilli(s.endEpochMillis).atZone(zone)
@@ -182,7 +183,7 @@ private fun drawMonthReport(
         c.drawText("%02d:%02d".format(end.hour,   end.minute),   colTo,   y, text)
         c.drawText(formatHours(dMin), colDur, y, num)
 
-        // Nur wenn es irgendwo Pausen gibt, wird die Spalte gezeigt
+        // The column is only shown if there are breaks somewhere
         colBreak?.let { x ->
             if (s.breakMinutes > 0) {
                 c.drawText("${s.breakMinutes} min", x, y, num)
@@ -195,7 +196,7 @@ private fun drawMonthReport(
         y += line
     }
 
-    // --- Zusammenfassung ---
+    // --- Summary ---
     fun ensureSpace(linesNeeded: Float) {
         if (y > bottom - line * linesNeeded) {
             pdf.finishPage(page)
@@ -212,19 +213,19 @@ private fun drawMonthReport(
         ensureSpace(7f)
         c.drawLine(margin, y, pageW - margin, y, divider)
         y += line * 0.8f
-        c.drawText("Zusammenfassung", margin, y, section)
+        c.drawText("Summary", margin, y, section)
         y += line
 
-        drawKV("Übertrag Vormonat", "%+.2f €".format(monthly.previousDebt))
-        drawKV("Arbeitszeit", "${formatHours(minutes)} h")
-        drawKV("Verdienst", fmtCurr.format(earned))
-        drawKV("Summe inkl. Übertrag", fmtCurr.format(totalWithCarry), emphasize = true)
+        drawKV("Carry-over previous month", "%+.2f €".format(monthly.previousDebt))
+        drawKV("Working time", "${formatHours(minutes)} h")
+        drawKV("Earnings", fmtCurr.format(earned))
+        drawKV("Total incl. carry-over", fmtCurr.format(totalWithCarry), emphasize = true)
 
         monthly.monthlyIncome?.let { inc ->
-            drawKV("Monatlicher Verdienst", fmtCurr.format(inc))
+            drawKV("Monthly earnings", fmtCurr.format(inc))
             val carry = carryThisMonth ?: 0.0
             val color = if (carry < 0) Color.RED else Color.rgb(0, 120, 0)
-            drawKV("Übertrag (dieser Monat)", "%+.2f €".format(carry), emphasize = true, valueColor = color)
+            drawKV("Carry-over (this month)", "%+.2f €".format(carry), emphasize = true, valueColor = color)
         }
     }
 

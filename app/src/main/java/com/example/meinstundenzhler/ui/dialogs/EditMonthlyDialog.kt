@@ -8,9 +8,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
+import com.example.meinstundenzhler.R
 import com.example.meinstundenzhler.data.MonthlyList
 
 @Composable
@@ -31,13 +33,13 @@ fun EditMonthlyDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Monatsdaten bearbeiten") },
+        title = { Text(stringResource(R.string.edit_monthly_data_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
                     value = wageText,
                     onValueChange = { wageText = it },
-                    label = { Text("Stundenlohn (€)") },
+                    label = { Text(stringResource(R.string.edit_monthly_data_hourly_wage)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -45,7 +47,7 @@ fun EditMonthlyDialog(
                 OutlinedTextField(
                     value = prevDebtText,
                     onValueChange = { prevDebtText = it },
-                    label = { Text("Übertrag Vormonat (€)") },
+                    label = { Text(stringResource(R.string.edit_monthly_data_carry_over)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -53,7 +55,7 @@ fun EditMonthlyDialog(
                 OutlinedTextField(
                     value = monthlyIncomeText,
                     onValueChange = { monthlyIncomeText = it },
-                    label = { Text("Monatlicher Verdienst (€) – optional") },
+                    label = { Text(stringResource(R.string.edit_monthly_data_monthly_earnings)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -69,10 +71,10 @@ fun EditMonthlyDialog(
                         monthlyIncome = if (monthlyIncomeText.isBlank()) null else inc
                     )
                 )
-            }) { Text("Speichern") }
+            }) { Text(stringResource(R.string.save)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Abbrechen") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         }
     )
 }

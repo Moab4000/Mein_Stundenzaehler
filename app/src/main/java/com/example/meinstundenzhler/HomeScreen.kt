@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.meinstundenzhler.ui.detail.components.HomeTopBar
 
@@ -49,11 +50,11 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        "Stundenzähler",
+                        stringResource(R.string.home_title),
                         style = MaterialTheme.typography.titleLarge
                     )
                     Text(
-                        "Erfasse Schichten schnell und erstelle Abrechnungen als PDF.",
+                        stringResource(R.string.home_description),
                         style = MaterialTheme.typography.bodyMedium
                     )
 
@@ -71,7 +72,7 @@ fun HomeScreen(
                         ) {
                             Icon(Icons.Filled.Add, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Liste erstellen")
+                            Text(stringResource(R.string.home_create_list))
                         }
                         OutlinedButton(
                             onClick = onListsClick,
@@ -82,7 +83,7 @@ fun HomeScreen(
                         ) {
                             Icon(Icons.AutoMirrored.Outlined.ViewList, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Meine Listen")
+                            Text(stringResource(R.string.home_my_lists))
                         }
                     }
                 }
@@ -101,11 +102,11 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        "Notizen erstellen",
+                        stringResource(R.string.home_create_notes),
                         style = MaterialTheme.typography.titleLarge
                     )
                     Text(
-                        "Erfasse Notizen schnell und Speichere sie als PDF.",
+                        stringResource(R.string.home_create_notes_description),
                         style = MaterialTheme.typography.bodyMedium
                     )
 
@@ -123,7 +124,7 @@ fun HomeScreen(
                         ) {
                             Icon(Icons.Filled.Add, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Notizen erstellen")
+                            Text(stringResource(R.string.home_create_notes))
                         }
                         OutlinedButton(
                             onClick = onMyNotesClick,
@@ -134,7 +135,7 @@ fun HomeScreen(
                         ) {
                             Icon(Icons.AutoMirrored.Outlined.ViewList, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Meine Notizen")
+                            Text(stringResource(R.string.home_my_notes))
                         }
                     }
                 }

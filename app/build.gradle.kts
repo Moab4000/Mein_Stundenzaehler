@@ -2,17 +2,18 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
     id("kotlin-kapt") // für Room-Annotation-Processor
 }
 
 android {
     namespace = "com.example.meinstundenzhler"
-    compileSdk = 36
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.example.meinstundenzhler"
         minSdk = 30
-        targetSdk = 36
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -71,6 +72,9 @@ dependencies {
     // Jetpack DataStore (Preferences)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.material)
+
+    // Serialization
+    implementation(libs.kotlinx.serialization.json)
 
 
     implementation(libs.accompanist.systemuicontroller)

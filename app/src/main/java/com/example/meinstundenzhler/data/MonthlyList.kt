@@ -2,7 +2,9 @@ package com.example.meinstundenzhler.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
+@Serializable
 @Entity(tableName = "monthly_lists")
 data class MonthlyList(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

@@ -12,8 +12,14 @@ interface ShiftDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(shift: Shift): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(shifts: List<Shift>)
+
     @Update
     suspend fun update(shift: Shift)
+
+    @Query("SELECT * FROM shifts")
+    suspend fun getAllOnce(): List<Shift>
 
     @Query("SELECT * FROM shifts WHERE monthlyListId = :listId ORDER BY startEpochMillis ASC")
     fun getByMonthlyList(listId: Long): kotlinx.coroutines.flow.Flow<List<Shift>>
@@ -23,4 +29,7 @@ interface ShiftDao {
 
     @Query("DELETE FROM shifts WHERE monthlyListId = :listId")
     suspend fun deleteByMonthlyListId(listId: Long)
+
+    @Query("DELETE FROM shifts")
+    suspend fun deleteAll()
 }

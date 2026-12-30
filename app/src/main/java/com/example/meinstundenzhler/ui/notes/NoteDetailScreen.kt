@@ -25,7 +25,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.meinstundenzhler.R
 import com.example.meinstundenzhler.data.Note
 import com.example.meinstundenzhler.data.NoteRepository
 import kotlinx.coroutines.launch
@@ -59,7 +61,7 @@ fun NoteDetailScreen(
                 title = { Text(title) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.note_detail_back))
                     }
                 },
                 actions = {
@@ -69,7 +71,7 @@ fun NoteDetailScreen(
                         }
                         onBack()
                     }) {
-                        Icon(Icons.Default.Done, contentDescription = "Speichern")
+                        Icon(Icons.Default.Done, contentDescription = stringResource(R.string.note_detail_save))
                     }
                 }
             )
@@ -84,7 +86,7 @@ fun NoteDetailScreen(
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it },
-                label = { Text("Titel") },
+                label = { Text(stringResource(R.string.note_detail_title_label)) },
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -104,7 +106,7 @@ fun NoteDetailScreen(
             OutlinedTextField(
                 value = content,
                 onValueChange = { content = it },
-                label = { Text("Notiz") },
+                label = { Text(stringResource(R.string.note_detail_note_label)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)

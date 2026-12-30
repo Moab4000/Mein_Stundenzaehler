@@ -1,0 +1,198 @@
+<resources>
+    <string name="app_name">Shift Tracker</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_back">Zurück</string>
+    <string name="settings_section_general">Allgemein</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_description">System / Hell / Dunkel</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_language_description">App-Sprache ändern</string>
+    <string name="settings_section_backup">Backup</string>
+    <string name="settings_backup_create">Backup erstellen</string>
+    <string name="settings_backup_create_description">Speichert die aktuellen Daten in einer Datei</string>
+    <string name="settings_backup_restore">Backup wiederherstellen</string>
+    <string name="settings_backup_restore_description">Lädt Daten aus einer Backup-Datei</string>
+    <string name="settings_backup_restore_success">Backup wiederhergestellt</string>
+    <string name="settings_backup_restore_error">Fehler: %1$s</string>
+
+    <!-- Theme Picker -->
+    <string name="theme_picker_title">Theme wählen</string>
+    <string name="theme_option_system">System</string>
+    <string name="theme_option_system_description">Folgt dem Gerätemodus</string>
+    <string name="theme_option_light">Hell</string>
+    <string name="theme_option_light_description">Helle Farben</string>
+    <string name="theme_option_dark">Dunkel</string>
+    <string name="theme_option_dark_description">Dunkle Farben</string>
+
+    <!-- Language Picker -->
+    <string name="language_picker_title">Sprache wählen</string>
+    <string name="language_option_system">System</string>
+    <string name="language_option_system_description">Folgt der Geräteeinstellung</string>
+    <string name="language_option_en">Englisch</string>
+    <string name="language_option_en_description">Englische Sprache</string>
+    <string name="language_option_de">Deutsch</string>
+    <string name="language_option_de_description">Deutsche Sprache</string>
+
+    <!-- Restore Confirmation Dialog -->
+    <string name="restore_dialog_title">Backup wiederherstellen?</string>
+    <string name="restore_dialog_text">Alle aktuellen Daten werden gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.</string>
+    <string name="restore_dialog_confirm">Wiederherstellen</string>
+    <string name="restore_dialog_cancel">Abbrechen</string>
+
+    <!-- Display Values -->
+    <string name="display_theme_light">Hell</string>
+    <string name="display_theme_dark">Dunkel</string>
+    <string name="display_theme_system">System</string>
+    <string name="display_language_en">Englisch</string>
+    <string name="display_language_de">Deutsch</string>
+    <string name="display_language_system">System</string>
+
+    <!-- Icon Content Descriptions -->
+    <string name="icon_smartphone_description">Smartphone-Symbol</string>
+    <string name="icon_light_mode_description">Heller Modus-Symbol</string>
+    <string name="icon_dark_mode_description">Dunkler Modus-Symbol</string>
+    <string name="icon_language_description">Sprach-Symbol</string>
+
+    <!-- ListsScreen -->
+    <string name="lists_title">Meine Listen</string>
+    <string name="lists_back">Zurück</string>
+    <string name="lists_delete">Löschen</string>
+    <string name="lists_delete_dialog_title">Eintrag löschen?</string>
+    <string name="lists_delete_dialog_text">Möchtest du \"%1$s\" wirklich löschen?</string>
+    <string name="lists_delete_dialog_confirm">Löschen</string>
+    <string name="lists_delete_dialog_cancel">Abbrechen</string>
+    <string name="lists_this_month">diesen Monat</string>
+    <string name="lists_work_time">Arbeitszeit</string>
+    <string name="lists_earned_without_carry">Verdient (ohne Übertrag)</string>
+    <string name="lists_monthly_income">Monatlicher Verdienst</string>
+    <string name="lists_carry_this_month">Übertrag (dieser Monat)</string>
+    <string name="lists_carry_previous_month">Übertrag Vormonat</string>
+
+    <!-- StartScreen -->
+    <string name="start_title">Liste erstellen</string>
+    <string name="start_back">Zurück</string>
+    <string name="start_list_month">Monat der Liste</string>
+    <string name="start_year">Jahr</string>
+    <string name="start_hourly_wage">Stundenlohn</string>
+    <string name="start_monthly_income">Monatlicher Verdienst (optional)</string>
+    <string name="start_previous_month_carry">Übertrag Vormonat (±)</string>
+    <string name="start_create_list">Liste erstellen</string>
+    <string name="start_enter_number">Bitte Zahl eingeben (z. B. 14.50)</string>
+    <string name="start_enter_number_or_empty">Bitte Zahl eingeben oder Feld leer lassen</string>
+    <string name="start_empty_is_zero">Leer = 0,00 €</string>
+
+    <!-- HomeScreen -->
+    <string name="home_title">Shift Tracker</string>
+    <string name="home_description">Erfasse Schichten schnell und erstelle Abrechnungen als PDF.</string>
+    <string name="home_create_list">Liste erstellen</string>
+    <string name="home_my_lists">Meine Listen</string>
+    <string name="home_create_notes">Notizen erstellen</string>
+    <string name="home_create_notes_description">Erfasse Notizen schnell und Speichere sie als PDF.</string>
+    <string name="home_my_notes">Meine Notizen</string>
+
+    <!-- NotesScreen -->
+    <string name="notes_title">Meine Notizen</string>
+    <string name="notes_back">Zurück</string>
+    <string name="notes_delete_dialog_title">Notiz löschen</string>
+    <string name="notes_delete_dialog_text">Möchten Sie diese Notiz wirklich löschen?</string>
+    <string name="notes_delete_dialog_confirm">Löschen</string>
+    <string name="notes_delete_dialog_cancel">Abbrechen</string>
+    <string name="notes_delete">Löschen</string>
+
+    <!-- AddNoteScreen -->
+    <string name="add_note_title">Notiz erstellen</string>
+    <string name="add_note_back">Zurück</string>
+    <string name="add_note_ok">OK</string>
+    <string name="add_note_cancel">Abbrechen</string>
+    <string name="add_note_title_label">Titel</string>
+    <string name="add_note_date_label">Datum</string>
+    <string name="add_note_create_note">Notiz erstellen</string>
+
+    <!-- NoteDetailScreen -->
+    <string name="note_detail_back">Zurück</string>
+    <string name="note_detail_save">Speichern</string>
+    <string name="note_detail_title_label">Titel</string>
+    <string name="note_detail_note_label">Notiz</string>
+
+    <!-- TipsScreen -->
+    <string name="tips_title">Tipps &amp; Tricks</string>
+    <string name="tips_back">Zurück</string>
+    <string name="tips_welcome">Willkommen bei den Tipps! Hier sind einige Hinweise, um die App optimal zu nutzen:</string>
+    <string name="tip1">Pausenzeiten werden bei der Berechnung deiner Arbeitsstunden automatisch berücksichtigt.</string>
+    <string name="tip2">Deine monatlichen Übersichten werden automatisch summiert, um dir einen klaren Überblick zu geben.</string>
+    <string name="tip3">Exportierte PDF-Dokumente können direkt mit einer kompatiblen App geöffnet werden.</string>
+    <string name="tip4">Halte deine Einträge aktuell, um eine genaue Abrechnung zu gewährleisten.</string>
+    <string name="tip5">Nutze die Notizfunktion, um wichtige Details zu deinen Schichten festzuhalten.</string>
+
+    <!-- Months -->
+    <string-array name="months">
+        <item>Januar</item>
+        <item>Februar</item>
+        <item>März</item>
+        <item>April</item>
+        <item>Mai</item>
+        <item>Juni</item>
+        <item>Juli</item>
+        <item>August</item>
+        <item>September</item>
+        <item>Oktober</item>
+        <item>November</item>
+        <item>Dezember</item>
+    </string-array>
+
+    <!-- ShiftEditorDialog -->
+    <string name="date_format" translatable="false">dd.MM.yyyy</string>
+    <string name="shift_editor_date">Datum: %s</string>
+    <string name="shift_editor_minus_day">- Tag</string>
+    <string name="shift_editor_plus_day">+ Tag</string>
+    <string name="shift_editor_start_time">Startzeit (HH:MM)</string>
+    <string name="shift_editor_end_time">Endzeit (HH:MM)</string>
+    <string name="shift_editor_break_minutes">Pause (Minuten)</string>
+    <string name="shift_editor_minus_5">-5</string>
+    <string name="shift_editor_plus_5">+5</string>
+    <string name="shift_editor_note_optional">Notiz (optional)</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+
+    <!-- MonthlySummaryCard -->
+    <string name="wage_per_hour">Lohn: %.2f €/h</string>
+    <string name="carry_over">Übertrag: %+.2f €</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="pdf">PDF</string>
+    <string name="total">Summe</string>
+    <string name="monthly_summary_monthly_earnings">Monatlicher Verdienst</string>
+    <string name="monthly_summary_carry_over_this_month">Übertrag (dieser Monat)</string>
+    <string name="hours_format">%d:%02d h</string>
+
+    <!-- Language Restart Dialog -->
+    <string name="language_restart_title">Neustart erforderlich</string>
+    <string name="language_restart_text">Die App muss neu gestartet werden, um die neue Sprache anzuwenden.</string>
+
+    <!-- TimeField -->
+    <string name="now">Jetzt</string>
+
+    <!-- ListDetailScreen -->
+    <string name="month">Monat</string>
+    <string name="back">Zurück</string>
+    <string name="add_shift">Schicht hinzufügen</string>
+    <string name="could_not_open_pdf">PDF konnte nicht geöffnet werden: %s</string>
+    <string name="duration_is_0_or_negative">Dauer ist 0 oder negativ.</string>
+    <string name="edit_shift">Schicht bearbeiten</string>
+    <string name="delete_shift_q">Schicht löschen?</string>
+    <string name="delete_this_entry_q">Möchten Sie diesen Eintrag wirklich löschen?</string>
+    <string name="delete">Löschen</string>
+
+    <!-- ShiftItemCard -->
+    <string name="time_range_with_break">(Pause %d min)</string>
+    <string name="note_prefix">Notiz:</string>
+    <string name="duration">Dauer</string>
+
+    <!-- EditMonthlyDialog -->
+    <string name="edit_monthly_data_title">Monatsdaten bearbeiten</string>
+    <string name="edit_monthly_data_hourly_wage">Stundenlohn (€)</string>
+    <string name="edit_monthly_data_carry_over">Übertrag vom Vormonat (€)</string>
+    <string name="edit_monthly_data_monthly_earnings">Monatlicher Verdienst (€) – optional</string>
+
+</resources>

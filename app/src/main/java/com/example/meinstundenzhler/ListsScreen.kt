@@ -38,13 +38,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.meinstundenzhler.data.MonthlyListRepository
 import com.example.meinstundenzhler.data.ShiftRepository
-import com.example.meinstundenzhler.utils.MONTHS
 import com.example.meinstundenzhler.utils.computeDurationMinutes
 import com.example.meinstundenzhler.utils.formatHours
+import com.example.meinstundenzhler.utils.getLocalizedMonths
 import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.flow.map
@@ -58,6 +59,7 @@ fun ListsScreen(
     onOpenDetail: (Long) -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val months = getLocalizedMonths()
 
     val lists by remember(monthlyRepo) {
         monthlyRepo.getAll()
@@ -70,10 +72,10 @@ fun ListsScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Meine Listen") },
+                title = { Text(stringResource(R.string.lists_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lists_back))
                     }
                 }
             )
@@ -109,18 +111,18 @@ fun ListsScreen(
                         // Kopfzeile
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "${MONTHS[item.monthIndex]} ${item.year}",
+                                text = "${months[item.monthIndex]} ${item.year}",
                                 style = MaterialTheme.typography.titleMedium,
                                 modifier = Modifier.weight(1f)
                             )
                             FilledTonalIconButton(
                                 onClick = {
                                     toDeleteId = item.id
-                                    toDeleteTitle = "${MONTHS[item.monthIndex]} ${item.year}"
+                                    toDeleteTitle = "${months[item.monthIndex]} ${item.year}"
                                 },
                                 modifier = Modifier.size(36.dp)
                             ) {
-                                Icon(Icons.Filled.Delete, contentDescription = "Löschen")
+                                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.lists_delete))
                             }
                         }
 
@@ -134,20 +136,20 @@ fun ListsScreen(
                         val currency = NumberFormat.getCurrencyInstance(Locale.GERMANY)
 
                         // Zeilen
-                        ValueRow("Arbeitszeit", "${formatHours(minutes)} h", num, numStrong)
-                        ValueRow("Verdient (ohne Übertrag)", currency.format(earned), num, numStrong)
+                        ValueRow(stringResource(R.string.lists_work_time), "${formatHours(minutes)} h", num, numStrong)
+                        ValueRow(stringResource(R.string.lists_earned_without_carry), currency.format(earned), num, numStrong)
 
                         item.monthlyIncome?.let {
-                            ValueRow("Monatlicher Verdienst", currency.format(it), num, numStrong)
+                            ValueRow(stringResource(R.string.lists_monthly_income), currency.format(it), num, numStrong)
                             val carry = carryThisMonth ?: 0.0
                             val color = if (carry < 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                             ValueRow(
-                                "Übertrag (dieser Monat)",
+                                stringResource(R.string.lists_carry_this_month),
                                 (if (carry >= 0) "+" else "−") + currency.format(kotlin.math.abs(carry)),
                                 num, numStrong, valueColor = color
                             )
                         } ?: run {
-                            ValueRow("Übertrag Vormonat", "%+.2f €".format(item.previousDebt), num, numStrong)
+                            ValueRow(stringResource(R.string.lists_carry_previous_month), "%+.2f €".format(item.previousDebt), num, numStrong)
                         }
                     }
                 }
@@ -157,18 +159,19 @@ fun ListsScreen(
 
     // Löschen-Dialog
     toDeleteId?.let { id ->
+        val title = toDeleteTitle ?: stringResource(id = R.string.lists_this_month)
         AlertDialog(
             onDismissRequest = { toDeleteId = null; toDeleteTitle = null },
-            title = { Text("Eintrag löschen?") },
-            text = { Text("Möchtest du „${toDeleteTitle ?: "diesen Monat"}“ wirklich löschen?") },
+            title = { Text(stringResource(R.string.lists_delete_dialog_title)) },
+            text = { Text(stringResource(R.string.lists_delete_dialog_text, title)) },
             confirmButton = {
                 TextButton(onClick = {
                     scope.launch { monthlyRepo.deleteById(id) }
                     toDeleteId = null; toDeleteTitle = null
-                }) { Text("Löschen") }
+                }) { Text(stringResource(R.string.lists_delete_dialog_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { toDeleteId = null; toDeleteTitle = null }) { Text("Abbrechen") }
+                TextButton(onClick = { toDeleteId = null; toDeleteTitle = null }) { Text(stringResource(R.string.lists_delete_dialog_cancel)) }
             }
         )
     }
