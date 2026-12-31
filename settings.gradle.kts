@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Mein Stundenzähler"
+rootProject.name = "WorkBase"
 include(":app")

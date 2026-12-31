@@ -9,6 +9,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.DarkMode
@@ -26,7 +28,14 @@ import com.example.meinstundenzhler.R
 import com.example.meinstundenzhler.data.AppDatabase
 import com.example.meinstundenzhler.data.BackupManager
 import com.example.meinstundenzhler.settings.SettingsRepo
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+private val BACKUP_FILENAME_FORMATTER: DateTimeFormatter =
+    DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm")
 
 @Composable
 fun SettingsScreen(
@@ -51,9 +60,20 @@ fun SettingsScreen(
     ) { uri ->
         uri?.let {
             scope.launch {
-                val json = backupManager.createBackupJson()
-                ctx.contentResolver.openOutputStream(it)?.use { stream ->
-                    stream.write(json.toByteArray())
+                try {
+                    withContext(Dispatchers.IO) {
+                        val json = backupManager.createBackupJson()
+                        ctx.contentResolver.openOutputStream(it)?.use { stream ->
+                            stream.write(json.toByteArray())
+                        }
+                    }
+                    Toast.makeText(ctx, R.string.settings_backup_create_success, Toast.LENGTH_SHORT).show()
+                } catch (e: Exception) {
+                    Toast.makeText(
+                        ctx,
+                        ctx.getString(R.string.settings_backup_create_error, e.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
@@ -66,11 +86,15 @@ fun SettingsScreen(
         uri?.let {
             scope.launch {
                 try {
-                    val json = ctx.contentResolver.openInputStream(it)?.use { stream ->
-                        stream.bufferedReader().readText()
+                    val json = withContext(Dispatchers.IO) {
+                        ctx.contentResolver.openInputStream(it)?.use { stream ->
+                            stream.bufferedReader().readText()
+                        }
                     }
                     if (json != null) {
-                        backupManager.restoreBackupFromJson(json)
+                        withContext(Dispatchers.IO) {
+                            backupManager.restoreBackupFromJson(json)
+                        }
                         Toast.makeText(ctx, R.string.settings_backup_restore_success, Toast.LENGTH_SHORT).show()
                     }
                 } catch (e: Exception) {
@@ -102,7 +126,9 @@ fun SettingsScreen(
         // Inhalt
         Column(
             Modifier
+                .fillMaxSize()
                 .padding(inner)
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -138,7 +164,10 @@ fun SettingsScreen(
                     supportingContent = { Text(stringResource(R.string.settings_backup_create_description)) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { createDocumentLauncher.launch("stundenzaehler-backup.json") }
+                        .clickable {
+                            val timestamp = BACKUP_FILENAME_FORMATTER.format(LocalDateTime.now())
+                            createDocumentLauncher.launch("WorkBase_Backup_$timestamp.json")
+                        }
                         .padding(horizontal = 4.dp)
                 )
             }

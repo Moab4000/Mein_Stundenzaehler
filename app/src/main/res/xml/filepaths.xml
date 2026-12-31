@@ -2,4 +2,6 @@
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- gibt das gesamte interne Cache-Verzeichnis frei -->
     <cache-path name="cache" path="." />
+    <!-- Note attachments (images & PDFs) -->
+    <files-path name="note_attachments" path="note_attachments/" />
 </paths>

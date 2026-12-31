@@ -3,6 +3,6 @@
     <style name="Theme.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
-        <item name="postSplashScreenTheme">@style/Theme.MeinStundenzähler</item>
+        <item name="postSplashScreenTheme">@style/Theme.WorkBase</item>
     </style>
 </resources>

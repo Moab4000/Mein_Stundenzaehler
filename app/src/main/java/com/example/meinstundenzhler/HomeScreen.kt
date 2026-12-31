@@ -3,13 +3,18 @@
 package com.example.meinstundenzhler
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.meinstundenzhler.ui.detail.components.HomeTopBar
@@ -21,7 +26,10 @@ fun HomeScreen(
     onAddNoteClick: () -> Unit,
     onMyNotesClick: () -> Unit,
     onSettingsClick: () -> Unit = {},
-    onTipsClick: () -> Unit = {}
+    onTipsClick: () -> Unit = {},
+    listsCount: Int = 0,
+    notesCount: Int = 0,
+    pinnedNotesCount: Int = 0
 ) {
     Scaffold(
         topBar = {
@@ -35,9 +43,38 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(inner)
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // Compact quick overview row
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OverviewStatCard(
+                    label = stringResource(R.string.home_overview_lists),
+                    value = listsCount.toString(),
+                    icon = Icons.AutoMirrored.Outlined.ViewList,
+                    onClick = onListsClick,
+                    modifier = Modifier.weight(1f)
+                )
+                OverviewStatCard(
+                    label = stringResource(R.string.home_overview_notes),
+                    value = notesCount.toString(),
+                    icon = Icons.Filled.Description,
+                    onClick = onMyNotesClick,
+                    modifier = Modifier.weight(1f)
+                )
+                OverviewStatCard(
+                    label = stringResource(R.string.home_overview_pinned),
+                    value = pinnedNotesCount.toString(),
+                    icon = Icons.Filled.PushPin,
+                    onClick = onMyNotesClick,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
             // Hero-Card
             ElevatedCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -89,8 +126,7 @@ fun HomeScreen(
                 }
             }
 
-
-            //Notizen erstellen
+            // Notizen erstellen
             ElevatedCard(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.extraLarge
@@ -140,9 +176,45 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+    }
+}
 
-            // Rest des Screens bleibt leer/luftig
-            Spacer(Modifier.weight(1f))
+@Composable
+private fun OverviewStatCard(
+    label: String,
+    value: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    ElevatedCard(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp)
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleLarge
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

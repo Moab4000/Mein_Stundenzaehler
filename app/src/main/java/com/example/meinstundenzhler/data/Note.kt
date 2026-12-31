@@ -12,5 +12,7 @@ data class Note(
     val title: String,
     val dateMillis: Long,
     val content: String = "",
+    val collection: String = "",
+    val isPinned: Boolean = false,
     val createdAt: Long = System.currentTimeMillis()
 )

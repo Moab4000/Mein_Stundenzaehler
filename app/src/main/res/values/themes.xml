@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- dein bestehendes App-Theme -->
-    <style name="Theme.MeinStundenzähler" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.WorkBase" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- … deine bisherigen Items … -->
     </style>
 

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Shift Tracker</string>
+    <string name="app_name">WorkBase</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Einstellungen</string>
@@ -100,6 +100,12 @@
     <string name="notes_delete_dialog_confirm">Löschen</string>
     <string name="notes_delete_dialog_cancel">Abbrechen</string>
     <string name="notes_delete">Löschen</string>
+    <string name="notes_add">Notiz hinzufügen</string>
+    <string name="notes_empty_title">Noch keine Notizen</string>
+    <string name="notes_empty_subtitle">Tippen Sie auf die Schaltfläche unten, um Ihre erste Notiz zu erstellen.</string>
+    <string name="notes_search_hint">Notizen durchsuchen</string>
+    <string name="notes_search_clear">Suche löschen</string>
+    <string name="notes_no_results">Keine Notizen gefunden.</string>
 
     <!-- AddNoteScreen -->
     <string name="add_note_title">Notiz erstellen</string>
@@ -107,6 +113,8 @@
     <string name="add_note_ok">OK</string>
     <string name="add_note_cancel">Abbrechen</string>
     <string name="add_note_title_label">Titel</string>
+    <string name="add_note_title_error">Titel darf nicht leer sein</string>
+    <string name="add_note_content_label">Notiz (optional)</string>
     <string name="add_note_date_label">Datum</string>
     <string name="add_note_create_note">Notiz erstellen</string>
 
@@ -115,6 +123,95 @@
     <string name="note_detail_save">Speichern</string>
     <string name="note_detail_title_label">Titel</string>
     <string name="note_detail_note_label">Notiz</string>
+    <string name="note_detail_not_found">Notiz nicht gefunden.</string>
+    <string name="note_detail_saving">Speichern…</string>
+    <string name="note_detail_saved">Gespeichert</string>
+    <string name="note_detail_edit">Titel und Datum bearbeiten</string>
+    <string name="note_detail_edit_dialog_title">Notizdetails bearbeiten</string>
+    <string name="note_detail_content_placeholder">Notiz schreiben…</string>
+    <string name="notes_collection_all">Alle</string>
+    <string name="notes_collection_label">Sammlung (optional)</string>
+    <string name="notes_collection_none">Keine Sammlung</string>
+    <string name="notes_collection_new">Neue Sammlung</string>
+    <string name="notes_collection_dialog_title">Sammlung erstellen</string>
+    <string name="notes_collection_name_label">Name der Sammlung</string>
+    <string name="notes_collection_name_error">Sammlungsname darf nicht leer sein</string>
+    <string name="notes_collection_create">Erstellen</string>
+    <string name="notes_sort">Sortieren</string>
+    <string name="notes_sort_newest">Neueste zuerst</string>
+    <string name="notes_sort_oldest">Älteste zuerst</string>
+    <string name="notes_sort_title">Titel (A–Z)</string>
+    <string name="notes_sort_created">Zuletzt erstellt</string>
+    <string name="notes_folder_count_one">1 Notiz</string>
+    <string name="notes_folder_count_many">%d Notizen</string>
+    <string name="notes_folder_options">Ordneroptionen</string>
+    <string name="notes_folder_change_color">Farbe ändern</string>
+    <string name="notes_folder_color_dialog_title">Ordnerfarbe wählen</string>
+    <string name="notes_folder_color_default">Standard</string>
+    <string name="notes_folder_delete">Ordner löschen</string>
+    <string name="notes_folder_delete_dialog_title">„%s“ löschen?</string>
+    <string name="notes_folder_delete_dialog_text">Möchten Sie die Notizen behalten oder alles zusammen löschen?</string>
+    <string name="notes_folder_delete_only">Nur Ordner</string>
+    <string name="notes_folder_delete_all">Ordner &amp; Notizen</string>
+    <string name="notes_moved_to_folder">In „%s“ verschoben</string>
+    <string name="notes_removed_from_folder">In Keine Sammlung verschoben</string>
+    <string name="add_note_tab_note">Notiz</string>
+    <string name="add_note_tab_collection">Sammlung</string>
+    <string name="add_note_title_placeholder">Titel der Notiz</string>
+    <string name="add_note_today">Heute</string>
+    <string name="add_note_yesterday">Gestern</string>
+    <string name="add_note_pick_date">Datum</string>
+    <string name="add_note_char_count">%d Zeichen</string>
+    <string name="add_note_discard_title">Entwurf verwerfen?</string>
+    <string name="add_note_discard_text">Sie haben ungespeicherten Text. Möchten Sie diese Notiz verwerfen?</string>
+    <string name="add_note_discard_confirm">Verwerfen</string>
+    <string name="add_note_keep_editing">Weiterbearbeiten</string>
+    <string name="add_note_collection_created">Sammlung „%s“ erstellt</string>
+    <string name="add_note_template_overtime">Überstunden</string>
+    <string name="add_note_template_sick">Krankmeldung</string>
+    <string name="add_note_template_meeting">Besprechung</string>
+    <string name="add_note_template_reminder">Erinnerung</string>
+    <string name="note_attachment_add">Bild oder PDF anhängen</string>
+    <string name="note_attachment_remove">Anhang entfernen</string>
+    <string name="note_attachment_add_error">Datei konnte nicht angehängt werden.</string>
+    <string name="note_attachment_open_error">Datei konnte nicht geöffnet werden: %s</string>
+    <string name="notes_folder_rename">Ordner umbenennen</string>
+    <string name="notes_folder_rename_dialog_title">Ordner umbenennen</string>
+    <string name="notes_folder_rename_confirm">Umbenennen</string>
+    <string name="notes_pin">Notiz anheften</string>
+    <string name="notes_unpin">Lösen</string>
+    <string name="notes_share">Notiz teilen</string>
+    <string name="notes_deleted_snackbar">Notiz gelöscht</string>
+    <string name="notes_undo">Rückgängig</string>
+    <string name="note_more_options">Weitere Optionen</string>
+    <string name="note_open_externally">Extern öffnen</string>
+    <string name="add_note_attachments_count">%d Datei(en) angehängt</string>
+    <string name="settings_backup_create_success">Backup erfolgreich gespeichert</string>
+    <string name="settings_backup_create_error">Backup konnte nicht gespeichert werden: %s</string>
+    <string name="lists_empty_title">Noch keine Listen</string>
+    <string name="lists_empty_subtitle">Erstellen Sie Ihre erste Monatsliste, um Stunden zu erfassen.</string>
+    <string name="home_overview_lists">Listen</string>
+    <string name="home_overview_notes">Notizen</string>
+    <string name="home_overview_pinned">Angeheftet</string>
+    <string name="notes_section_folders">Ordner (%d)</string>
+    <string name="notes_section_notes">Notizen (%d)</string>
+    <string name="notes_drag_hint">Gedrückt halten und ziehen, um in einen Ordner zu verschieben</string>
+    <string name="notes_empty_folder_title">Keine Notizen in „%s“</string>
+    <string name="notes_empty_folder_subtitle">Tippen Sie unten, um die erste Notiz hinzuzufügen.</string>
+    <string name="notes_view_grid">Rasteransicht</string>
+    <string name="notes_view_list">Listenansicht</string>
+    <string name="notes_filter_pinned">Nur angeheftete</string>
+    <string name="notes_filter_attachments">Mit Anhängen</string>
+    <string name="notes_move_to_folder">In Ordner verschieben</string>
+    <string name="notes_select">Auswählen</string>
+    <string name="notes_select_all">Alle auswählen</string>
+    <string name="notes_selected_count">%d ausgewählt</string>
+    <string name="notes_deleted_many_snackbar">%d Notizen gelöscht</string>
+    <string name="note_attachment_sheet_title">Anhang hinzufügen</string>
+    <string name="note_attachment_take_photo">Foto aufnehmen</string>
+    <string name="note_attachment_gallery">Aus Galerie wählen</string>
+    <string name="note_attachment_document">Datei / PDF wählen</string>
+    <string name="note_attachment_camera_error">Kamera konnte nicht geöffnet werden.</string>
 
     <!-- TipsScreen -->
     <string name="tips_title">Tipps &amp; Tricks</string>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Shift Tracker</string>
+    <string name="app_name">WorkBase</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Settings</string>
@@ -56,19 +56,19 @@
     <string name="icon_language_description">Language icon</string>
 
     <!-- MainActivity -->
-    <string name="theme_pref_system">system</string>
-    <string name="theme_pref_dark">dark</string>
-    <string name="theme_pref_light">light</string>
-    <string name="nav_route_home">home</string>
-    <string name="nav_route_start">start</string>
-    <string name="nav_route_lists">lists</string>
-    <string name="nav_route_add_note">add_note</string>
-    <string name="nav_route_notes">notes</string>
-    <string name="nav_route_settings">settings</string>
-    <string name="nav_route_tips">tips</string>
-    <string name="nav_route_note_detail">note_detail/{id}</string>
-    <string name="nav_route_detail">detail/{id}</string>
-    <string name="nav_arg_id">id</string>
+    <string name="theme_pref_system" translatable="false">system</string>
+    <string name="theme_pref_dark" translatable="false">dark</string>
+    <string name="theme_pref_light" translatable="false">light</string>
+    <string name="nav_route_home" translatable="false">home</string>
+    <string name="nav_route_start" translatable="false">start</string>
+    <string name="nav_route_lists" translatable="false">lists</string>
+    <string name="nav_route_add_note" translatable="false">add_note</string>
+    <string name="nav_route_notes" translatable="false">notes</string>
+    <string name="nav_route_settings" translatable="false">settings</string>
+    <string name="nav_route_tips" translatable="false">tips</string>
+    <string name="nav_route_note_detail" translatable="false">note_detail/{id}</string>
+    <string name="nav_route_detail" translatable="false">detail/{id}</string>
+    <string name="nav_arg_id" translatable="false">id</string>
 
     <!-- ListsScreen -->
     <string name="lists_title">My Lists</string>
@@ -115,6 +115,12 @@
     <string name="notes_delete_dialog_confirm">Delete</string>
     <string name="notes_delete_dialog_cancel">Cancel</string>
     <string name="notes_delete">Delete</string>
+    <string name="notes_add">Add note</string>
+    <string name="notes_empty_title">No notes yet</string>
+    <string name="notes_empty_subtitle">Tap the button below to create your first note.</string>
+    <string name="notes_search_hint">Search notes</string>
+    <string name="notes_search_clear">Clear search</string>
+    <string name="notes_no_results">No notes match your search.</string>
 
     <!-- AddNoteScreen -->
     <string name="add_note_title">Create Note</string>
@@ -122,6 +128,8 @@
     <string name="add_note_ok">OK</string>
     <string name="add_note_cancel">Cancel</string>
     <string name="add_note_title_label">Title</string>
+    <string name="add_note_title_error">Title cannot be empty</string>
+    <string name="add_note_content_label">Note (optional)</string>
     <string name="add_note_date_label">Date</string>
     <string name="add_note_create_note">Create Note</string>
 
@@ -130,6 +138,95 @@
     <string name="note_detail_save">Save</string>
     <string name="note_detail_title_label">Title</string>
     <string name="note_detail_note_label">Note</string>
+    <string name="note_detail_not_found">Note not found.</string>
+    <string name="note_detail_saving">Saving…</string>
+    <string name="note_detail_saved">Saved</string>
+    <string name="note_detail_edit">Edit title and date</string>
+    <string name="note_detail_edit_dialog_title">Edit note details</string>
+    <string name="note_detail_content_placeholder">Start writing your note…</string>
+    <string name="notes_collection_all">All</string>
+    <string name="notes_collection_label">Collection (optional)</string>
+    <string name="notes_collection_none">No collection</string>
+    <string name="notes_collection_new">New collection</string>
+    <string name="notes_collection_dialog_title">Create collection</string>
+    <string name="notes_collection_name_label">Collection name</string>
+    <string name="notes_collection_name_error">Collection name cannot be empty</string>
+    <string name="notes_collection_create">Create</string>
+    <string name="notes_sort">Sort</string>
+    <string name="notes_sort_newest">Newest first</string>
+    <string name="notes_sort_oldest">Oldest first</string>
+    <string name="notes_sort_title">Title (A–Z)</string>
+    <string name="notes_sort_created">Recently created</string>
+    <string name="notes_folder_count_one">1 note</string>
+    <string name="notes_folder_count_many">%d notes</string>
+    <string name="notes_folder_options">Folder options</string>
+    <string name="notes_folder_change_color">Change color</string>
+    <string name="notes_folder_color_dialog_title">Choose folder color</string>
+    <string name="notes_folder_color_default">Default</string>
+    <string name="notes_folder_delete">Delete folder</string>
+    <string name="notes_folder_delete_dialog_title">Delete “%s”?</string>
+    <string name="notes_folder_delete_dialog_text">Choose whether to keep the notes inside or delete everything.</string>
+    <string name="notes_folder_delete_only">Folder only</string>
+    <string name="notes_folder_delete_all">Folder &amp; notes</string>
+    <string name="notes_moved_to_folder">Moved to “%s”</string>
+    <string name="notes_removed_from_folder">Moved to No collection</string>
+    <string name="add_note_tab_note">Note</string>
+    <string name="add_note_tab_collection">Collection</string>
+    <string name="add_note_title_placeholder">Note title</string>
+    <string name="add_note_today">Today</string>
+    <string name="add_note_yesterday">Yesterday</string>
+    <string name="add_note_pick_date">Pick date</string>
+    <string name="add_note_char_count">%d chars</string>
+    <string name="add_note_discard_title">Discard draft?</string>
+    <string name="add_note_discard_text">You have unsaved text. Do you want to discard this note?</string>
+    <string name="add_note_discard_confirm">Discard</string>
+    <string name="add_note_keep_editing">Keep editing</string>
+    <string name="add_note_collection_created">Collection “%s” created</string>
+    <string name="add_note_template_overtime">Overtime</string>
+    <string name="add_note_template_sick">Sick leave</string>
+    <string name="add_note_template_meeting">Meeting</string>
+    <string name="add_note_template_reminder">Reminder</string>
+    <string name="note_attachment_add">Attach image or PDF</string>
+    <string name="note_attachment_remove">Remove attachment</string>
+    <string name="note_attachment_add_error">Could not attach file.</string>
+    <string name="note_attachment_open_error">Could not open file: %s</string>
+    <string name="notes_folder_rename">Rename folder</string>
+    <string name="notes_folder_rename_dialog_title">Rename folder</string>
+    <string name="notes_folder_rename_confirm">Rename</string>
+    <string name="notes_pin">Pin note</string>
+    <string name="notes_unpin">Unpin note</string>
+    <string name="notes_share">Share note</string>
+    <string name="notes_deleted_snackbar">Note deleted</string>
+    <string name="notes_undo">Undo</string>
+    <string name="note_more_options">More options</string>
+    <string name="note_open_externally">Open externally</string>
+    <string name="add_note_attachments_count">%d file(s) attached</string>
+    <string name="settings_backup_create_success">Backup saved successfully</string>
+    <string name="settings_backup_create_error">Could not save backup: %s</string>
+    <string name="lists_empty_title">No lists yet</string>
+    <string name="lists_empty_subtitle">Create your first monthly list to start tracking hours.</string>
+    <string name="home_overview_lists">Lists</string>
+    <string name="home_overview_notes">Notes</string>
+    <string name="home_overview_pinned">Pinned</string>
+    <string name="notes_section_folders">Folders (%d)</string>
+    <string name="notes_section_notes">Notes (%d)</string>
+    <string name="notes_drag_hint">Long-press and drag a note to move it into a folder</string>
+    <string name="notes_empty_folder_title">No notes in “%s”</string>
+    <string name="notes_empty_folder_subtitle">Tap the button below to add your first note here.</string>
+    <string name="notes_view_grid">Grid view</string>
+    <string name="notes_view_list">List view</string>
+    <string name="notes_filter_pinned">Pinned only</string>
+    <string name="notes_filter_attachments">With attachments</string>
+    <string name="notes_move_to_folder">Move to folder</string>
+    <string name="notes_select">Select</string>
+    <string name="notes_select_all">Select all</string>
+    <string name="notes_selected_count">%d selected</string>
+    <string name="notes_deleted_many_snackbar">%d notes deleted</string>
+    <string name="note_attachment_sheet_title">Add attachment</string>
+    <string name="note_attachment_take_photo">Take photo</string>
+    <string name="note_attachment_gallery">Choose from gallery</string>
+    <string name="note_attachment_document">Choose file / PDF</string>
+    <string name="note_attachment_camera_error">Could not open camera.</string>
 
     <!-- TipsScreen -->
     <string name="tips_title">Tips &amp; Tricks</string>
